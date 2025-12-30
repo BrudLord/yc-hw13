@@ -1,0 +1,6 @@
+spec:
+  source:
+    repoURL: https://brud-hw.gitlab.yandexcloud.net/yc-group/infra.git
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc

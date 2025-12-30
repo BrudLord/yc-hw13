@@ -1,0 +1,32 @@
+applications:
+    apps:
+        namespace: argocd
+        project: default
+        sources:
+            - repoURL: https://brud-hw.gitlab.yandexcloud.net/yc-group/infra.git
+              path: charts/apps
+              helm:
+                valueFiles:
+                    - /values/apps.yaml
+        destination:
+            server: https://kubernetes.default.svc
+            namespace: argocd
+        syncPolicy:
+            automated:
+                prune: false
+                selfHeal: true
+sops:
+    age:
+        - recipient: age1x3m00d68acpm252whkyv7ypq3dw0hkcgr04s7yyymlv0qd6nt5cqkexm4s
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAvSzdMelJkNTlydXc2SlVC
+            UzU4Q1FqVWlLWnN2ZXJHbTdNOGgzRCtEcHpvCnlROXhEVVpNdlQ5MGdKam9LejVn
+            cTgrYWpBeTlmNm56ckN2a2J5S2xIL28KLS0tIFF3dk80bVgyeUFPNW1NdEtoZS9q
+            SnF2QzZNbmU3UjkyemR3VXJHaHhWNGsK3yEVbdDyMy6hLiG0leQw76I9tM3q33FP
+            YgJirUFyXi9wafoqR0xzHsTc8OpiYXhjPMNc+uXIRA74UiM4bvViCw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-12-30T18:41:32Z"
+    mac: ENC[AES256_GCM,data:1XrBC0e6hFCAnHeNRPP1aApRu6UwC2Eu3fg3H7aeAoqyhI/wqKsczx5SlWmzfoKhrxjimn4mybjVPxQ03zqFbsuqScqd9aIOTz6WmtYVKd7pnSt2Jm1AOXlWnPMx9iDWfMabd/2nNqD5Zn0MQbhe0SyfTXqhLWTYm2A0BeLOEac=,iv:iQnyVcToI4s1hgFGs2gRGlBruCst9t5igQcLlJySWyo=,tag:0ejPO/aU0HQEGquSzVquDg==,type:str]
+    encrypted_regex: ^(data|stringData|password|secret|token)
+    version: 3.11.0
