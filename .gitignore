@@ -1,1 +1,3 @@
 kubectl
+sa-key.json
+.sops.yaml
