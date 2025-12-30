@@ -29,3 +29,4 @@ export HELM_EXPERIMENTAL_OCI=1
 helm pull --version ${VERSION} oci://cr.yandex/yc/yc-alb-ingress-controller-chart
 helm install -n yc-alb-ingress --set folderId=<FOLDER_ID> --set clusterId=<CLUSTER_ID> yc-alb-ingress-controller --set-file saKeySecretKey=sa-key.json ./yc-alb-ingress-controller-chart-${VERSION}.tgz
 ```
+
