@@ -1,3 +1,5 @@
+.sops.yaml
+age-linux-amd64
+key.txt
 kubectl
 sa-key.json
-.sops.yaml

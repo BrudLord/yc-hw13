@@ -1,7 +1,7 @@
 configs:
     repositories:
         infra:
-            password: ENC[AES256_GCM,data:lVVG3szrxJBCjcLJWTJgFwD5gEM06SzkHMI=,iv:R0qeXuglmIEV82I6Ynbp4SfH29C5Qu/ObRFnHWDJsek=,tag:98BabUkFzQ8omkRInMQrxw==,type:str]
+            password: ENC[AES256_GCM,data:LHKjNYs/gEtR8ezkrwNtdpfcv9vcD50Jl7U=,iv:fuoLUbF/lXgBw3n4FA0yth2sDHqD97BVoEcRKm9NqKw=,tag:Jetjp0ZmGPBcJfHQNtBavw==,type:str]
             project: default
             type: git
             url: https://brud-hw.gitlab.yandexcloud.net/yc-group/infra.git
@@ -44,7 +44,7 @@ repoServer:
           emptyDir: {}
         - name: helm-secrets-private-keys
           secret:
-            secretName: ENC[AES256_GCM,data:oL7KWG3Z0Rpxriz1pNHsRdJPuG0NVj+rRA==,iv:gn1wSMAqOM1u9BXLfcThOQxBTHu1a6XycCvIjth2BiQ=,tag:F1flpaqMRfd9NrCmVBkp6Q==,type:str]
+            secretName: ENC[AES256_GCM,data:iGAy/EzxpuV2V1zG2soeW3en5HnnGqVn8A==,iv:SBDvFHjnHwdX2wzECvuy0mdn4Rxe8Zkb1TAlJqY37+A=,tag:15aTUE9s+bi/vAf8ksjPAg==,type:str]
     volumeMounts:
         - mountPath: /custom-tools
           name: custom-tools
@@ -91,13 +91,13 @@ sops:
         - recipient: age1x3m00d68acpm252whkyv7ypq3dw0hkcgr04s7yyymlv0qd6nt5cqkexm4s
           enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBEY3BBTnNEYnkxbUFQbllt
-            OTBDUDk1R2RkRXdvcVN6Z1licjB3dU9aUGtFCjVrd3h3d280UTBsbXB4eDdjMDhl
-            Y3VUTGs4SFdHdkZFRTdVQjhHaHJ0eGcKLS0tIHVESTA1TGdlTG1ERFl4SEYwUEVl
-            TGtVVTI2TGl2S04wQTZSeG16MjlsV28KZFQY6UEg72s3aVAPkoEYvn0rOl1cv+Ys
-            x1QW2PtFwNDPMO1PDEZA+aVdxwTbTAhbOVSObn8kMBcNwbGJraVF7g==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNb3pSZGpiblJkSXdGaUtR
+            SlNYUXRTZitlWkYwaE5tTTdNWmtDYUQ5M0JNCjEvYU00NjdzbGVyOTRnUkZNeEpm
+            R09YK3NnVTBFM0RhdmhEUllxOFYwWUUKLS0tIGxnSUp3aXBkRmtWWitOanpLQ3pF
+            cFdPbVZQOGM1SVBwUVFRYjgvTzR4eWsKNXrIIqblQJKRxNmrqsU6PidrovGmdxxD
+            zKQRc8extX0q8IezUngAJyJc648KyN1/wm33kXnh5cnyJuKV4fp3gw==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2025-12-30T19:21:25Z"
-    mac: ENC[AES256_GCM,data:LLRwlNeU2naMCy9MlpcZPfLwYkcGOrszgK6q2b5M5CTae3N8SsFk/5iAA9C9i3pHjVQ6m8BrdkyXwFgZg8jAXJnPL/64FEXu6GSFXS4PSLTD5UWZoZ9sGZ4eaT3DOlF7mQGGzsp+TgJ0KZSKvK+0BWqsuCBZmRWUeGVuPZFpXY0=,iv:oKFJYdxd1DCkuUPeoJFP9SFLzoH53LpAwqDIkm14wlQ=,tag:ilo7PUI5n3MO+0NzPdwF4w==,type:str]
+    lastmodified: "2025-12-30T19:31:05Z"
+    mac: ENC[AES256_GCM,data:UuqZu3dJ2BQ6IGqxN056m8OEOAf8O6y0Tj6VvzukXveekjMbYWiIVALfSPcGo+TpUoICKoyb9+B9P/lQAsdMkfguZjvREw9bPhYwq1yCek1mLvtyWAmPOVSq2u9wxKkyt9X9aUGCIo0MdNxpmDcU/h8sM0wul1u1HsrpB3dK3Gc=,iv:39ueBOZbIRgwmYr3byZdUR4Z8YgfOPfNid7GfQmvJh4=,tag:IEvd+/Ju0kLqBq2EMMk+Fw==,type:str]
     encrypted_regex: ^(data|stringData|password|secret|token)
     version: 3.11.0
