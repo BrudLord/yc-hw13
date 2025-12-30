@@ -1,0 +1,23 @@
+configs:
+    repositories:
+        infra:
+            password: ENC[AES256_GCM,data:x05qc+xdVLUdddE4J4xBzBuSRQ0NBL4/x14=,iv:tIUYyCm1JrTjJjcQQcEOOMmXFure9nzK/EL8ITkket4=,tag:309SzKKlJB8sRr/xOhFGnw==,type:str]
+            project: default
+            type: git
+            url: https://brud-hw.gitlab.yandexcloud.net/yc-group/infra
+            username: argo-cd
+sops:
+    age:
+        - recipient: age1x3m00d68acpm252whkyv7ypq3dw0hkcgr04s7yyymlv0qd6nt5cqkexm4s
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtZTZxUTFiUUtveXE4Skdm
+            NS9nRHBJTlVFdzBNZklRT0VTOTEraXNVMlU4CmY2ZllVODhyVUZOd0FWRUVKa29K
+            ci9qdGNrOWxPVVJkYWNSVzdsdS9ySGsKLS0tIFFXa3NmcStqL1JRakJSdS9nNnZj
+            UG5BWnJ4WmdTbTFPc3o2TnVRRGVkNVEKW2NMl7tnN3lTChMFEmcZHzYqBoocilzh
+            tfarSIRjdGkc4kn/agPoVNFSYsujEOrYW5mU2cGWG1KlUO0skhV8Tg==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2025-12-30T18:10:05Z"
+    mac: ENC[AES256_GCM,data:4hhhn5MxRH6Is0sjMa07EezRCKxuOoGBtCIOJRPOt8OKOMX4r9RnmwTM3WhJAOh2stpvZQQ2K076ocIVOVuESl7xDwzvnL9Zv4z6bO1G2yEtmUG4GjZjLCfgpCKSJiVYDm44ib0Dkb96kS3sGJmwq6QRSZELkeZa0wTnmfjvqs0=,iv:9GWfZqDfwlQfF2iapBNeai9qyOYRSg53T5fE6fvOAwU=,tag:0dYd8+QishGEPli3xaW7IQ==,type:str]
+    encrypted_regex: ^(data|stringData|password|secret|token)
+    version: 3.11.0
