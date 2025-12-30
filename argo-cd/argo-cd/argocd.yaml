@@ -1,23 +1,103 @@
 configs:
     repositories:
         infra:
-            password: ENC[AES256_GCM,data:x05qc+xdVLUdddE4J4xBzBuSRQ0NBL4/x14=,iv:tIUYyCm1JrTjJjcQQcEOOMmXFure9nzK/EL8ITkket4=,tag:309SzKKlJB8sRr/xOhFGnw==,type:str]
+            password: ENC[AES256_GCM,data:iuBK0uq8ppI4yFkV6c0fz3WXjDipO8ngdDI=,iv:Iw3IZJTsSeli50IqYnHORh/f/yb4gLRaGeri126eccI=,tag:/QxJAkGEjtQ6zNAN/EV81w==,type:str]
             project: default
             type: git
-            url: https://brud-hw.gitlab.yandexcloud.net/yc-group/infra
-            username: argo-cd
+            url: https://brud-hw.gitlab.yandexcloud.net/yc-group/infra.git
+            username: gitlab-ci-token
+server:
+    config:
+        # Обучение helm взаимодействовать со схемами файлов values
+        # вас интересует secrets+age-import
+        helm.valuesFileSchemes: secrets+gpg-import, secrets+gpg-import-kubernetes, secrets+age-import, secrets+age-import-kubernetes, secrets, https
+# Копирование конфигурации из документации по ссылке выше
+repoServer:
+    env:
+        - name: HELM_PLUGINS
+          value: /custom-tools/helm-plugins/
+        - name: HELM_SECRETS_CURL_PATH
+          value: /custom-tools/curl
+        - name: HELM_SECRETS_SOPS_PATH
+          value: /custom-tools/sops
+        - name: HELM_SECRETS_VALS_PATH
+          value: /custom-tools/vals
+        - name: HELM_SECRETS_KUBECTL_PATH
+          value: /custom-tools/kubectl
+        - name: HELM_SECRETS_BACKEND
+          value: sops
+        # https://github.com/jkroepke/helm-secrets/wiki/Security-in-shared-environments
+        - name: HELM_SECRETS_VALUES_ALLOW_SYMLINKS
+          value: "false"
+        - name: HELM_SECRETS_VALUES_ALLOW_ABSOLUTE_PATH
+          value: "true"
+        - name: HELM_SECRETS_VALUES_ALLOW_PATH_TRAVERSAL
+          value: "false"
+        - name: HELM_SECRETS_WRAPPER_ENABLED
+          value: "true"
+        - name: HELM_SECRETS_DECRYPT_SECRETS_IN_TMP_DIR
+          value: "true"
+        - name: HELM_SECRETS_HELM_PATH
+          value: /usr/local/bin/helm
+    volumes:
+        - name: custom-tools
+          emptyDir: {}
+        - name: helm-secrets-private-keys
+          secret:
+            secretName: ENC[AES256_GCM,data:LqYfSU37l60bSEzxkjxwINki4IqoqhaEHQ==,iv:tX6VQ5EP/HE2a6zGom7VH3VzTWG74OxX6GtFo2VapPM=,tag:yjpdDybt5sUBHWCQ7qJG9w==,type:str]
+    volumeMounts:
+        - mountPath: /custom-tools
+          name: custom-tools
+        - mountPath: /usr/local/sbin/helm
+          subPath: helm
+          name: custom-tools
+        - mountPath: /helm-secrets-private-keys/
+          name: helm-secrets-private-keys
+    initContainers:
+        - name: download-tools
+          image: alpine:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -ec
+          env:
+            - name: HELM_SECRETS_VERSION
+              value: 4.6.0
+            - name: KUBECTL_VERSION
+              value: 1.26.1
+            - name: VALS_VERSION
+              value: 0.24.0
+            - name: SOPS_VERSION
+              value: 3.8.1
+          args:
+            - |
+              mkdir -p /custom-tools/helm-plugins
+              wget -qO- https://github.com/jkroepke/helm-secrets/releases/download/v${HELM_SECRETS_VERSION}/helm-secrets.tar.gz | tar -C /custom-tools/helm-plugins -xzf-;
+
+              wget -qO /custom-tools/curl https://github.com/moparisthebest/static-curl/releases/latest/download/curl-amd64
+              wget -qO /custom-tools/sops https://github.com/getsops/sops/releases/download/v${SOPS_VERSION}/sops-v${SOPS_VERSION}.linux.amd64
+              wget -qO /custom-tools/kubectl https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/amd64/kubectl
+
+              wget -qO- https://github.com/helmfile/vals/releases/download/v${VALS_VERSION}/vals_${VALS_VERSION}_linux_amd64.tar.gz | tar -xzf- -C /custom-tools/ vals;
+
+              cp /custom-tools/helm-plugins/helm-secrets/scripts/wrapper/helm.sh /custom-tools/helm
+
+              chmod +x /custom-tools/*
+          volumeMounts:
+            - mountPath: /custom-tools
+              name: custom-tools
 sops:
     age:
         - recipient: age1x3m00d68acpm252whkyv7ypq3dw0hkcgr04s7yyymlv0qd6nt5cqkexm4s
           enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtZTZxUTFiUUtveXE4Skdm
-            NS9nRHBJTlVFdzBNZklRT0VTOTEraXNVMlU4CmY2ZllVODhyVUZOd0FWRUVKa29K
-            ci9qdGNrOWxPVVJkYWNSVzdsdS9ySGsKLS0tIFFXa3NmcStqL1JRakJSdS9nNnZj
-            UG5BWnJ4WmdTbTFPc3o2TnVRRGVkNVEKW2NMl7tnN3lTChMFEmcZHzYqBoocilzh
-            tfarSIRjdGkc4kn/agPoVNFSYsujEOrYW5mU2cGWG1KlUO0skhV8Tg==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBuZzB1c3gvbE91S0JkcFpD
+            MVhJNWpESjBzdmhrWUxQcUdxbU0wajFFZmg4CjQwbHdyMVlKdHhjaXFLWXgzUGFh
+            N1NlZkhmOCtvc1BkM1hpRWxab3VPb00KLS0tIHJxVHIrZXhhb0tzZXpJVHZoUDNI
+            Ly95L3hhb1l2eDVxeFFhUjB0a0FtaHMKgvWFrsFDIWX1mwavrj9CouicPF3pVGXU
+            Puxsq47kHTDYo0dW9Nt9bRECS9Ve3Fp3UR3Hy1RZXT+LH+NNS1Kb9g==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2025-12-30T18:10:05Z"
-    mac: ENC[AES256_GCM,data:4hhhn5MxRH6Is0sjMa07EezRCKxuOoGBtCIOJRPOt8OKOMX4r9RnmwTM3WhJAOh2stpvZQQ2K076ocIVOVuESl7xDwzvnL9Zv4z6bO1G2yEtmUG4GjZjLCfgpCKSJiVYDm44ib0Dkb96kS3sGJmwq6QRSZELkeZa0wTnmfjvqs0=,iv:9GWfZqDfwlQfF2iapBNeai9qyOYRSg53T5fE6fvOAwU=,tag:0dYd8+QishGEPli3xaW7IQ==,type:str]
+    lastmodified: "2025-12-30T18:40:02Z"
+    mac: ENC[AES256_GCM,data:kshBKd2E7N7LA2ePtUTmBnIpb4pKLji9of+w9mXHrHO44rsQT52lPHdqpswsQmD2CQwhZvSu+Pqn6PGbrFztDewQDF8fCJ6eUnMDPkY9bnXWxQPmFtjWXpY1WwXNe+Sg4k+FUDHWM2XFdgo/CxV2R08XYGqLNufcdXZy+Rqb3p8=,iv:zJXNucInPZ83ZEM6Ybf0jC6qYT2Hf8tnXerusf/nu0I=,tag:NY3MWW6OAaNY7wluNst9pA==,type:str]
     encrypted_regex: ^(data|stringData|password|secret|token)
     version: 3.11.0
